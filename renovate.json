@@ -1,0 +1,38 @@
+
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "dependencyDashboard": true,
+  "labels": [
+    "dependencies"
+  ],
+  "rangeStrategy": "bump",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "packageRules": [
+    {
+      "description": "Group Angular framework packages",
+      "matchPackageNames": [
+        "/^@angular//"
+      ],
+      "groupName": "Angular framework"
+    },
+    {
+      "description": "Group TypeScript and RxJS updates",
+      "matchPackageNames": [
+        "typescript",
+        "rxjs"
+      ],
+      "groupName": "TypeScript and RxJS"
+    },
+    {
+      "description": "Keep major updates separate",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null
+    }
+  ]
+}
